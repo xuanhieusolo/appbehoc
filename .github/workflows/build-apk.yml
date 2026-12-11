@@ -17,13 +17,17 @@ jobs:
 
       - uses: android-actions/setup-android@v3
 
+      - name: Unzip project
+        run: unzip -o BeHocVui.zip
+
       - name: Build APK
+        working-directory: BeHocVui
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk BeHocVui.apk
+        run: cp BeHocVui/app/build/outputs/apk/release/app-release.apk BeHocVui.apk
 
       - uses: actions/upload-artifact@v4
         with:
