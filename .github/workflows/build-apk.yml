@@ -15,16 +15,19 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
-
       - name: Unzip project
-        run: unzip -o BeHocVui.zip
+        run: |
+          unzip -o BeHocVui.zip
+          ls -la BeHocVui
+
+      - name: Accept Android licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
       - name: Build APK
         working-directory: BeHocVui
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
+          ./gradlew assembleRelease --no-daemon --stacktrace
 
       - name: Rename APK
         run: cp BeHocVui/app/build/outputs/apk/release/app-release.apk BeHocVui.apk
